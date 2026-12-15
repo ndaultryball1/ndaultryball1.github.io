@@ -1,3 +1,38 @@
 .project_list ul {
     list-style-type: None;
+    padding-left: 0;
+}
+
+.project_list li {
+    margin-bottom: 2.5rem;
+}
+
+.project_list .meta {
+    color: #818181;
+    font-style: italic;
+    margin-top: -0.5rem;
+}
+
+.project_list figure {
+    margin: 1.5rem 0;
+}
+
+.project_list figcaption {
+    font-size: 90%;
+    color: #555;
+}
+
+.project_list figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+.project_list .figure_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.project_list .figure_row a {
+    flex: 1 1 300px;
 }

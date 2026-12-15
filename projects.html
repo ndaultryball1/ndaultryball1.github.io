@@ -6,6 +6,7 @@
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="page_styles/projects.css"/>
     <script src="js/custom_elements.js"></script>
+    <script src="js/zoom.js" defer></script>
     <title>Projects</title>
 </head>
 <body>
@@ -14,33 +15,128 @@
     <hr>
     <div class="project_list">
         <h1>Projects</h1>
+
+        <h2>The big picture</h2>
+        <p>
+            Gas flows far from equilibrium, such as the flow around a spacecraft re-entering the upper atmosphere, are not well described by the Navier-Stokes equations of fluid dynamics.
+            They are instead modelled by the Boltzmann equation, which tracks the distribution of molecular velocities rather than just a velocity field.
+            The standard way to solve it is the Direct Simulation Monte Carlo (DSMC) method, which simulates millions of representative particles colliding with each other.
+            This is accurate but can be very expensive, and the result is only as good as the model used for each collision.
+        </p>
+        <p>
+            My research uses machine learning to make these simulations faster and more accurate.
+            For a three-minute overview, watch my <a href="https://www.youtube.com/watch?v=fn9o-sUNN7c">Three Minute Thesis talk</a>.
+        </p>
+
         <ul>
             <li>
-                <h2>BGK</h2>
-                <!-- <p>
-                    Nonequilibrium gas flows, such as those encountered by supersonic vehicles, are not well described by the Navier-Stokes equations of fluid dynamics.
-                    They are instead most accurately modelled by the Boltzmann equation, a kinetic equation for the gas distribution function. 
-                    The most commonly used method to obtain solutions is the Direct Simulation Monte-Carlo (DSMC) method, which can be computationally expensive to carry out in some physical regimes, for example in the upper atmosphere at low gas density. 
-                </p> -->
+                <h2>Neural networks inside particle simulations (DSMC/DMS)</h2>
+                <p class="meta">Ongoing</p>
                 <p>
-                    I am using machine learning to obtain improved approximate solutions from models of gas dynamics such as the BGK equation. We aim to find models for the gas collision frequency which are able to accurately reproduce results from higher fidelity methods such as DSMC at a reduced cost.
+                    Direct Molecular Simulation (DMS) is a high-fidelity particle method that computes the outcome of every collision by integrating the trajectories of the colliding molecules.
+                    This makes it trustworthy, but these trajectory calculations are the main computational cost.
+                    I replace them with a neural network that is trained during the simulation itself, on a small number of trajectories computed on the fly.
+                    The training effort therefore goes into the collisions that actually occur in the flow.
                 </p>
                 <p>
-                    Collaborators: <a href="https://www.maths.ox.ac.uk/people/justin.sirignano">Justin Sirignano</a>, 
-                    <a href="https://engineering.nd.edu/faculty/jonathan-macart/">Jonathan MacArt</a>, 
-                    <a href="https://aerospace.illinois.edu/directory/profile/mpanesi">Marco Panesi</a>,
-                    <a href="https://engineering.tamu.edu/aerospace/profiles/singh-narendra.html">Narendra Singh</a> 
+                    For argon, the neural network method matches molecular dynamics and full DMS from Mach 1.55 to Mach 50 while running about 5–15 times faster.
+                    The same online approach can also calibrate the simpler collision models used in standard DSMC, at about 20 times lower cost than DMS.
                 </p>
-            </li>
-            <li>
-                <h2>DSMC and DMS</h2>
+                <figure>
+                    <div class="figure_row">
+                        <a class="zoom" href="figs/DMS/argon/moderate_M5.0.png"><img src="figs/DMS/argon/moderate_M5.0.png" alt="Normalised temperature and density through a Mach 5 shock wave in argon. All simulation methods lie on top of the molecular dynamics data." width="350" height="263"></a>
+                        <a class="zoom" href="figs/DMS/argon/moderate_M9.0.png"><img src="figs/DMS/argon/moderate_M9.0.png" alt="Normalised temperature and density through a Mach 9 shock wave in argon. The machine learning methods lie on the molecular dynamics data; the VHS DSMC model deviates slightly ahead of the shock." width="350" height="263"></a>
+                    </div>
+                    <figcaption>
+                        Normalised temperature and density through a shock wave in argon at Mach 5 (left) and Mach 9 (right).
+                        The online-trained neural network models (ML-DMS) agree with full DMS and with molecular dynamics (crosses: Valentini and Schwartzentruber, 2009).
+                    </figcaption>
+                </figure>
                 <p>
-                    I am also using machine learning to enhance and optimise over particle methods for rarefied gas dynamics. 
-                    High fidelity methods such as Direct Molecular Simulation can be computationally intensive, requiring expensive classical trajectory calculations. 
-                    We have shown that replacing this part of the method with an appropriately trained neural network allows for significant faster simulations with limited loss in accuracy.
+                    I have since extended the method to nitrogen, where molecules also exchange rotational energy.
+                    There the network learns the full probability distribution of collision outcomes, conserves momentum and energy exactly, and runs 1.4–10 times faster than DMS on shocks and on supersonic flow over a flat plate.
+                    Training during the simulation is what makes this robust: neural surrogates that predict the whole flow field, such as DeepONet and Fourier neural operators, can fail at conditions outside their training data.
+                </p>
+                <figure>
+                    <a class="zoom" href="figs/DMS/error_maps_T28.3_Ma5_Kn0.1_s567.png"><img src="figs/DMS/error_maps_T28.3_Ma5_Kn0.1_s567.png" alt="Grid of colour maps for Mach 5 nitrogen flow over a flat plate. The top row shows density, velocity, temperature and rotational temperature from full DMS. The rows below show each method's error: ML-DMS errors are 0.6 to 1 percent, the VHS model 1 to 3.6 percent, and DeepONet and FNO up to 9 percent." width="650" height="615"></a>
+                    <figcaption>
+                        Mach 5 nitrogen flow over a flat plate.
+                        Top row: density, velocity, temperature and rotational temperature from full DMS.
+                        Other rows: the error of each cheaper method, with the mean absolute error (MAE) in each panel.
+                        ML-DMS stays within about 1% everywhere, more accurate than the standard VHS collision model and far more than the DeepONet and FNO flow surrogates.
+                        Click to enlarge, and click again to close.
+                    </figcaption>
+                </figure>
+                <p>
+                    <b>Papers:</b>
+                    <a href="https://doi.org/10.1016/j.jcp.2025.114601">Journal of Computational Physics, 2026</a> (argon) ·
+                    <a href="https://arxiv.org/abs/2612.22759">arXiv preprint, 2026</a> (nitrogen)
+                </p>
+                <p>
+                    <b>Talks:</b>
+                    <a href="docs/RGD_2026.pdf" download="Slides RGD 2026">34th RGD Symposium, Brisbane, 2026 (slides; student paper prize)</a> · Notre Dame FlowPAC seminar · 
+                    33rd RGD Symposium, Göttingen, 2024 ·
+                    <a href="https://www.youtube.com/watch?v=ygg1aotH6rY">Warwick SPAAM seminar, 2025 (video)</a> ·
+                    <a href="docs/AMP24.pdf" download="Slides AMP24">AMP conference, Warwick, 2024 (slides)</a>
+                </p>
+                <p>
+                    <b>Collaborators:</b>
+                    <a href="https://www.maths.ox.ac.uk/people/justin.sirignano">Justin Sirignano</a>,
+                    <a href="https://engineering.nd.edu/faculty/jonathan-macart/">Jonathan MacArt</a>
                 </p>
             </li>
 
+            <li>
+                <h2>Learning cheaper models of rarefied gas flow (BGK)</h2>
+                <p class="meta">Ongoing</p>
+                <p>
+                    The BGK equation is a simplified version of the Boltzmann equation that is much cheaper to solve, but less accurate far from equilibrium.
+                    I embed a neural network in the BGK equation to model the gas collision frequency, and train it with adjoint optimisation so that the solutions reproduce higher-fidelity DSMC results at a fraction of the cost.
+                </p>
+                <p>
+                    Trained jointly on shocks at a few Mach numbers, the neural network collision frequency is more accurate than the standard VHS model at every Mach number tested from 1.4 to 9, including those it never saw in training.
+                    Models trained at a single Mach number, by contrast, generalise poorly.
+                </p>
+                <figure>
+                    <a class="zoom" href="figs/BGK/losses_out_of_sample.png"><img src="figs/BGK/losses_out_of_sample.png" alt="Three log-scale plots of error against Mach number for three collision frequency models. The neural network model trained jointly at Mach 1.4, 3, 5 and 8 stays below the VHS baseline at every Mach number." width="650" height="239"></a>
+                    <figcaption>
+                        Error of the BGK model (lower is better) at each Mach number, for three ways of representing the collision frequency, with the full neural network on the right.
+                        Black: trained jointly at Mach 1.4, 3, 5 and 8. Blue: trained at a single Mach number. Dashed: the standard VHS model.
+                        Click to enlarge, and click again to close.
+                    </figcaption>
+                </figure>
+                <p>
+                    <b>Paper:</b>
+                    <a href="https://arc.aiaa.org/doi/epdf/10.2514/6.2024-2859">AIAA SciTech Forum, 2024</a>
+                </p>
+                <p>
+                    <b>Collaborators:</b>
+                    <a href="https://www.maths.ox.ac.uk/people/justin.sirignano">Justin Sirignano</a>,
+                    <a href="https://engineering.nd.edu/faculty/jonathan-macart/">Jonathan MacArt</a>,
+                    <a href="https://aerospace.illinois.edu/directory/profile/mpanesi">Marco Panesi</a>,
+                    <a href="https://engineering.tamu.edu/aerospace/profiles/singh-narendra.html">Narendra Singh</a>
+                </p>
+            </li>
+
+            <li>
+                <h2>Other work: sparse neural networks</h2>
+                <p>
+                    Making a network's hidden layers sparse, with most of their outputs exactly zero, could make large networks much cheaper to run.
+                    With colleagues in the CDT, I showed that the most natural ways of inducing sparsity make deep networks unstable to train from the start, and that clipping the size of the activation fixes this.
+                    The resulting networks can be trained with up to 85% of their hidden outputs equal to zero while keeping close to full accuracy.
+                </p>
+                <p>
+                    <b>Paper:</b>
+                    International Conference on Learning Representations (ICLR), 2024:
+                    <a href="https://arxiv.org/abs/2402.16184">arXiv</a> ·
+                    <a href="https://openreview.net/forum?id=uvXK8Xk9Jk">OpenReview</a>
+                </p>
+                <p>
+                    <b>Collaborators:</b> Ilan Price, Adam C. Jones, Samuel C.H. Lam, Jared Tanner
+                </p>
+            </li>
+
+           
         </ul>
     </div>
     </main>

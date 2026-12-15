@@ -58,3 +58,27 @@ footer {
 footer img {
     margin-right: 50px;
 }
+
+/* Enlarged figure viewer, see js/zoom.js */
+a.zoom {
+    cursor: zoom-in;
+}
+
+dialog.zoom_viewer {
+    border: none;
+    padding: 0;
+    background: white;
+    max-width: 95vw;
+    max-height: 95vh;
+    cursor: zoom-out;
+}
+
+dialog.zoom_viewer img {
+    display: block;
+    max-width: 95vw;
+    max-height: 95vh;
+}
+
+dialog.zoom_viewer::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+}
