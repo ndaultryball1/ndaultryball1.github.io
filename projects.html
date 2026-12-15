@@ -23,6 +23,14 @@
             The standard way to solve it is the Direct Simulation Monte Carlo (DSMC) method, which simulates millions of representative particles colliding with each other.
             This is accurate but can be very expensive, and the result is only as good as the model used for each collision.
         </p>
+        <figure>
+            <img src="figs/DSMC/dsmc_schematic.gif" alt="Animation of one DSMC timestep. Particles with velocity arrows sit in a box; grid lines divide the box into cells; pairs of particles in the same cell are highlighted and their velocity arrows swing to new directions; then every particle moves along its arrow." width="640" height="540">
+            <figcaption>
+                One DSMC timestep: sort the particles into cells, collide random pairs within each cell, then move every particle along its velocity.
+                Animation made with help from Claude.
+                No particles were harmed in the making of this GIF, although eight of them were made to collide.
+            </figcaption>
+        </figure>
         <p>
             My research uses machine learning to make these simulations faster and more accurate.
             For a three-minute overview, watch my <a href="https://www.youtube.com/watch?v=fn9o-sUNN7c">Three Minute Thesis talk</a>.
