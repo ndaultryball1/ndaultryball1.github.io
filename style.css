@@ -82,3 +82,35 @@ dialog.zoom_viewer img {
 dialog.zoom_viewer::backdrop {
     background: rgba(0, 0, 0, 0.7);
 }
+
+/* Captioned photos under entries on the What's going on page */
+figure.news_photo {
+    max-width: 400px;
+    margin: 0.6rem 0 1rem;
+}
+figure.news_photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+figure.news_photo figcaption {
+    font-size: 85%;
+    color: #555;
+    margin-top: 0.3rem;
+}
+
+/* Home page headshot: beside the bio, above it on narrow screens */
+img.headshot {
+    float: right;
+    width: 200px;
+    height: auto;
+    margin: 0.3rem 0 1rem 1.5rem;
+    border: 1px solid #ccc;
+}
+@media (max-width: 600px) {
+    img.headshot {
+        float: none;
+        display: block;
+        margin: 0 0 1rem 0;
+    }
+}

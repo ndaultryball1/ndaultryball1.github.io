@@ -27,8 +27,7 @@
             <img src="figs/DSMC/dsmc_schematic.gif" alt="Animation of one DSMC timestep. Particles with velocity arrows sit in a box; grid lines divide the box into cells; pairs of particles in the same cell are highlighted and their velocity arrows swing to new directions; then every particle moves along its arrow." width="640" height="540">
             <figcaption>
                 One DSMC timestep: sort the particles into cells, collide random pairs within each cell, then move every particle along its velocity.
-                Animation made with help from Claude.
-                No particles were harmed in the making of this GIF, although eight of them were made to collide.
+                Animation made with help from Claude - obviously.
             </figcaption>
         </figure>
         <p>
@@ -62,8 +61,8 @@
                 </figure>
                 <p>
                     I have since extended the method to nitrogen, where molecules also exchange rotational energy.
-                    There the network learns the full probability distribution of collision outcomes, conserves momentum and energy exactly, and runs 1.4–10 times faster than DMS on shocks and on supersonic flow over a flat plate.
-                    Training during the simulation is what makes this robust: neural surrogates that predict the whole flow field, such as DeepONet and Fourier neural operators, can fail at conditions outside their training data.
+                    There the network learns the full probability distribution of collision outcomes, conserves momentum and energy exactly, and runs up to 10 times faster than DMS on shocks and on supersonic flow over a flat plate.
+                    Generating training data during the simulation helps focus the network on learning the collision outcomes which matter for the flow conditions it will actually encounter. Neural surrogates that predict the whole flow field, such as DeepONet and Fourier neural operators, can fail at conditions outside their training data.
                 </p>
                 <figure>
                     <a class="zoom" href="figs/DMS/error_maps_T28.3_Ma5_Kn0.1_s567.png"><img src="figs/DMS/error_maps_T28.3_Ma5_Kn0.1_s567.png" alt="Grid of colour maps for Mach 5 nitrogen flow over a flat plate. The top row shows density, velocity, temperature and rotational temperature from full DMS. The rows below show each method's error: ML-DMS errors are 0.6 to 1 percent, the VHS model 1 to 3.6 percent, and DeepONet and FNO up to 9 percent." width="650" height="615"></a>
