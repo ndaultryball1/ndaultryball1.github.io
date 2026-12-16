@@ -1,0 +1,56 @@
+<!--
+    TEMPLATE FOR A NEW BLOG POST
+
+    How to write a post
+    1. Copy this file in blog/posts/ and give the copy a short name with
+       hyphens, e.g. rgd-2026-recap.html. The name becomes the post's
+       address: blog.html#rgd-2026-recap
+    2. In the copy, set:
+         data-date      the post's date, as YYYY-MM-DD. The newest post is
+                        shown when someone opens the blog.
+         data-category  the menu groups posts under this, e.g. "Research"
+                        or "Conferences". Spell it the same way every time.
+         <h2>           the post's title, which also appears in the menu.
+       The date and category line under the title is added automatically.
+    3. Write the post below the title in ordinary HTML.
+       The post is shown inside blog.html, so write links and image paths as
+       if from the main site folder: figs/my_plot.png, projects.html,
+       docs/slides.pdf. Not ../figs/...
+    4. Delete this comment from the copy if you like.
+
+    How to put it on the blog
+    5. Add the new file's name to the POST_FILES list near the top of
+       blog.html, e.g.  'rgd-2026-recap.html',
+       The order of that list doesn't matter.
+    6. Preview it: in the site folder run
+           python3 -m http.server
+       and open http://localhost:8000/blog.html
+       (Opening blog.html straight from disk won't load the posts.)
+    7. Publish it: commit the new file and the change to blog.html, and push
+       to main. GitHub Pages updates the site within a minute or two.
+
+    This template is not in POST_FILES, so it never appears on the blog.
+-->
+<article data-date="YYYY-MM-DD" data-category="Category">
+    <h2>Title of the post</h2>
+
+    <p>
+        First paragraph. Links work as usual, for example to the <a href="projects.html">projects page</a>
+        or to <a href="https://arxiv.org/">an external site</a>.
+    </p>
+
+    <h3>An optional subheading</h3>
+
+    <p>
+        Another paragraph.
+    </p>
+
+    <!-- A figure. Delete this block if the post has none. Keep the
+         <a class="zoom"> around the image to let readers click to enlarge it. -->
+    <figure>
+        <a class="zoom" href="figs/my_figure.png"><img src="figs/my_figure.png" alt="Describe the figure for readers who can't see it" width="600"></a>
+        <figcaption>
+            A caption for the figure. Click to enlarge, and click again to close.
+        </figcaption>
+    </figure>
+</article>

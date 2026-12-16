@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="page_styles/blog.css" />
+    <script src="js/custom_elements.js"></script>
+    <script src="js/zoom.js" defer></script>
+    <script src="js/blog.js" defer></script>
+    <title>Blog</title>
+</head>
+<body>
+    <nav-bar></nav-bar>
+    <main>
+    <hr>
+    <h1>Blog</h1>
+
+    <!--
+        Every post is its own file in blog/posts/. To add a post, copy the
+        template blog/posts/my-new-post.html (it has full instructions), then
+        add the new file's name to this list, e.g.  'rgd-2026-recap.html',
+        The order here doesn't matter: posts are sorted by their dates.
+    -->
+    <script>
+        const POST_FILES = [
+            'welcome.html'
+        ];
+    </script>
+
+    <div class="blog">
+        <!-- js/blog.js builds the menu and loads the posts into .posts -->
+        <aside id="blog_menu" aria-label="Blog posts"></aside>
+        <div class="posts">
+            <noscript><p>The blog needs JavaScript to show its posts.</p></noscript>
+        </div>
+    </div>
+    </main>
+    <custom-footer></custom-footer>
+</body>
+</html>
