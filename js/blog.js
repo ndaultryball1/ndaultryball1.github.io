@@ -129,6 +129,13 @@ async function main() {
     buildMenu(posts);
     showPost(posts);
 
+    // Render any LaTeX in the posts (MathJax is loaded in blog.html)
+    if (window.MathJax && MathJax.startup) {
+        MathJax.startup.promise
+            .then(() => MathJax.typesetPromise([postsContainer]))
+            .catch(error => console.error('MathJax:', error));
+    }
+
     window.addEventListener('hashchange', () => {
         const post = showPost(posts);
         // On a phone the menu sits above the post, so jump down to the post;

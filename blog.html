@@ -7,6 +7,21 @@
     <link rel="stylesheet" href="page_styles/blog.css" />
     <script src="js/custom_elements.js"></script>
     <script src="js/zoom.js" defer></script>
+    <!--
+        MathJax renders LaTeX in posts: $...$ inline, $$...$$ or \[...\] for
+        displayed equations. js/blog.js asks it to typeset once the posts load.
+        It must come before blog.js.
+    -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                tags: 'ams',
+            },
+            startup: { typeset: false },
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js" defer></script>
     <script src="js/blog.js" defer></script>
     <title>Blog</title>
 </head>
