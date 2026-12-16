@@ -91,6 +91,17 @@ body {
     height: auto;
 }
 
+/* Several small figures side by side, wrapping on narrow screens */
+.post .figure_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.post .figure_row a {
+    flex: 0 1 300px;
+}
+
 /* Without JavaScript all posts show, so space them out */
 .post:not([hidden]) ~ .post:not([hidden]) {
     margin-top: 3rem;

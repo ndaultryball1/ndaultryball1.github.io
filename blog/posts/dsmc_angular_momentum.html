@@ -1,0 +1,100 @@
+<!--
+    TEMPLATE FOR A NEW BLOG POST
+
+    How to write a post
+    1. Copy this file in blog/posts/ and give the copy a short name with
+       hyphens, e.g. rgd-2026-recap.html. The name becomes the post's
+       address: blog.html#rgd-2026-recap
+    2. In the copy, set:
+         data-date      the post's date, as YYYY-MM-DD. The newest post is
+                        shown when someone opens the blog.
+         data-category  the menu groups posts under this, e.g. "Research"
+                        or "Conferences". Spell it the same way every time.
+         <h2>           the post's title, which also appears in the menu.
+       The date and category line under the title is added automatically.
+    3. Write the post below the title in ordinary HTML.
+       The post is shown inside blog.html, so write links and image paths as
+       if from the main site folder: figs/my_plot.png, projects.html,
+       docs/slides.pdf. Not ../figs/...
+    4. Delete this comment from the copy if you like.
+
+    How to put it on the blog
+    5. Add the new file's name to the POST_FILES list near the top of
+       blog.html, e.g.  'rgd-2026-recap.html',
+       The order of that list doesn't matter.
+    6. Preview it: in the site folder run
+           python3 -m http.server
+       and open http://localhost:8000/blog.html
+       (Opening blog.html straight from disk won't load the posts.)
+    7. Publish it: commit the new file and the change to blog.html, and push
+       to main. GitHub Pages updates the site within a minute or two.
+
+    This template is not in POST_FILES, so it never appears on the blog.
+-->
+<article data-date="2026-12-16" data-category="DSMC">
+    <h2>Angular Momentum Conservation in DSMC</h2>
+
+    <p>
+        At the recent Rarefied Gas Dynamics Symposium in Brisbane, one of the (uniformly excellent) keynote talks was given by Professor Tom Schwartzentruber from Minnesota, whose work on Direct Molecular Simulation underpins my current research.
+        The idea of DMS is to use the standard DSMC algorithm, but instead of simulating collisions using a simple, cheap model with one or two adjustable parameters, carry out MD style simulations of individual collisions based on a potential energy surface.
+    </p>
+
+    <p>
+        After the talk, someone in the audience asked - does your method conserve angular momentum? I expected the immediate answer - yes of course, up to the accuracy of the MD algorithm used for collisions, just like the other conservation laws.
+        In fact linear momentum is conserved exactly by considering the collision in the centre of mass frame, just as in standard DSMC. Energy conservation is slightly trickier. First you have to take care to ensure that the potential energy before and after the collision is the same. 
+        The actual value of this potential energy can be ignored since we work in the rarefied gas approximation. Then by using a good integrator like the velocity Verlet algorithm with sufficiently small timestep, the kinetic energy can be conserved to very good tolerance.
+    </p>
+
+    <p>
+        And indeed this was the answer given for angular momentum as well - the integrator is very good, and in a good implementation of DMS each particle keeps track not only of its rotational energy level, but also the actual velocities of the constituent atoms.
+        Then the next collision can be initialised with these same velocities, so no information is lost and the angular momentum of a rotating molecule is preserved between collisions. So angular momentum is conserved, to a good approximation, <i>by the trajectory integration itself.</i>
+        In my imagination, this discussion seemed to end with the question asker a little unsatisfied.
+    </p>
+
+    <p>
+        Being a DMS enthusiast I was not happy with this - anything DSMC can do, DMS should be able to do to an completely satisfactory approximation! So what ensures conservation of angular momentum in DSMC?
+        Certainly the collisions themselves are not carried out so that this property is evident. 
+    </p>
+    <p>
+        Well in fact, nothing! Angular momentum is not conserved by DSMC. To see this consider the case of two particles of mass $m$ in a single 2D cell of size $2L$ in each direction. 
+        Let's say they initially have positions $x_1=(0,L)$, $x_2=(2L,L)$ and velocities $v_1=(v_0,0)$, $v_2=(-v_0,0)$.
+    </p>
+
+    <p>
+        Clearly the total angular momentum $I_0$ about the centre of the cell $(L,L)$ is zero, as is the total linear momentum. 
+        However, if these particles are selected for a collision, their relative velocity vector is rotated by some angle chosen (uniformly at random for "standard" DSMC) on the sphere.
+        This construction ensures that linear momentum is conserved.
+        But one possible outcome is to choose new velocities $v_1'=(0,-v_0)$, $v_2'=(0,v_0)$ - giving angular momentum $I'=2mv_0L\neq I_0$.
+        Indeed all intermediate values are possible for some choice of collision angle. 
+    </p>
+
+    <figure>
+        <div class="figure_row">
+            <a class="zoom" href="figs/DSMC/angular_momentum_before.svg"><img src="figs/DSMC/angular_momentum_before.svg" alt="Before the collision. A square cell with a dot at its centre. One particle sits at the middle of the left side and one at the middle of the right side, joined to the centre by dashed lines. Each particle's velocity arrow points along its dashed line towards the centre, so the angular momentum about the centre is zero." width="340" height="340"></a>
+            <a class="zoom" href="figs/DSMC/angular_momentum_after.svg"><img src="figs/DSMC/angular_momentum_after.svg" alt="After the collision. The same cell and particles, now with velocity arrows parallel to the sides of the box: the left particle moves down and the right particle moves up. Each arrow is at right angles to its dashed line of length L, and a curved arrow round the centre shows the resulting anticlockwise rotation, with angular momentum 2 m v0 L." width="340" height="340"></a>
+        </div>
+        <figcaption>
+            Left: initial setup with no angular momentum about the cell centre.
+            Right: one allowed outcome of the collision. 
+            Linear momentum is still zero, but now there is positive angular momentum.
+        </figcaption>
+    </figure>
+    <p>
+        This took me an embarrassingly long walk around a rainforest after the conference to get straightened out in my head.
+        Clearly, like all the other undesirable properties of DSMC, this is a result of the finite cell size, which ensures that particles can collide even when they are separated by a finite distance.
+        But how bad is it really? Can we imagine some flow for which bad things happen physically because of this property? And why is it not normally a problem in practice?
+    </p>
+
+
+    <h3>Post under construction</h3>
+    <!-- <h3>Historical Digression</h3>
+
+    <p>
+        Of course it's likely the discussion at the conference focussed on a different aspect of the question because to an experienced practitioner, the above discussion is very obvious.
+        Indeed all of this was realised early in the history of DSMC. 
+    </p>
+
+    <h3>How bad is the problem?</h3> -->
+
+
+</article>
