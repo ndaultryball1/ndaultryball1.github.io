@@ -6,6 +6,7 @@ class AppHeader extends HTMLElement {
             <a href="whats_new.html">What's going on</a>
             <a href="publications.html">Publications</a>
             <a href="projects.html">Projects</a>
+            <a href="blog.html">Blog</a>
         </nav>
         `
     }

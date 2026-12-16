@@ -1,0 +1,125 @@
+/* Wider than the other pages, to make room for the menu */
+body {
+    max-width: calc(75ch + 16rem);
+}
+
+.blog {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+/* Menu on the left */
+#blog_menu {
+    flex: 0 0 13rem;
+    position: sticky;
+    top: 1rem;
+    border-right: 1px solid #d8d4c8;
+    padding-right: 1.5rem;
+}
+
+/* The menu is empty without JavaScript, so hide it */
+#blog_menu:empty {
+    display: none;
+}
+
+#blog_menu h2 {
+    font-size: 120%;
+    margin-top: 0.3rem;
+}
+
+#blog_menu h3 {
+    color: #002147;
+    font-size: 100%;
+    margin: 1.2rem 0 0.4rem;
+}
+
+#blog_menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#blog_menu li {
+    margin-bottom: 0.6rem;
+    line-height: 1.3;
+}
+
+#blog_menu a {
+    text-decoration: none;
+}
+
+#blog_menu time {
+    display: block;
+    font-size: 85%;
+    color: #818181;
+}
+
+#blog_menu a[aria-current] {
+    color: #002147;
+    font-weight: bold;
+}
+
+/* Posts on the right */
+.posts {
+    flex: 1;
+    min-width: 0;
+    max-width: 75ch;
+}
+
+.post h2 {
+    margin-top: 0.3rem;
+}
+
+.post .meta {
+    color: #818181;
+    font-style: italic;
+    margin-top: -0.5rem;
+}
+
+.post figure {
+    margin: 1.5rem 0;
+}
+
+.post figcaption {
+    font-size: 90%;
+    color: #555;
+}
+
+.post figure img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Several small figures side by side, wrapping on narrow screens */
+.post .figure_row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.post .figure_row a {
+    flex: 0 1 300px;
+}
+
+/* Without JavaScript all posts show, so space them out */
+.post:not([hidden]) ~ .post:not([hidden]) {
+    margin-top: 3rem;
+}
+
+/* On narrow screens, put the menu above the post */
+@media (max-width: 700px) {
+    .blog {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    #blog_menu {
+        position: static;
+        flex-basis: auto;
+        border-right: none;
+        border-bottom: 1px solid #d8d4c8;
+        padding: 0 0 1rem 0;
+        width: 100%;
+    }
+}
