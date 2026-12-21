@@ -102,10 +102,8 @@
     </p>
 
     <p>
-        This result is correct, but I'm actually not completely convinced by the argument. 
-        Luckily for me, I don't have to worry too much about whether I am right to see some holes in the logic or just not smart enough to keep up,
-        because it uses the assumption that particles are distributed uniformly in space within a cell. 
-        This is not completely satisfactory so I have an excuse to try to make a different argument and remove it.
+        However, I do not completely follow the argument in Nanbu's paper so would like to re-derive the result with a different approach.
+        In particular I wondered whether it is really necessary to assume particle positions can be treated as uniform random variables over the cell.
     </p>
     <p>
         Consider DSMC particles with positions $\{\mathbf{r}_i\}$ and velocities $\{\mathbf{v}_i\}$, each of mass $m$. Then the change in angular momentum after a collision step is,
@@ -140,14 +138,14 @@
     </p>
     <p>
     We could alternatively treat the particle positions as random variables, and try to argue about the expectation of their positions. 
-    I think this is effectively what Nanbu does.
-    To set up properly though, this would require carefully defining the process that these variables follow and then taking an expectation of the relative positions, conditional on what? 
-    The whole history of the DSMC procedure up to this point in time?
-    Instead let's treat the initial set of particles we are given as fixed. 
+    I think this is effectively what Nanbu does, but taking expectations in this way rapidly gets confusing - what are we conditioning on for example?
+    Perhaps this assumption is implied by the requirement that the cell size be small enough, since we normally assume that there are no gradients within cells.
+    I would welcome philosophical discussion on this point.
+    To me it seems more satisfactory to treat the initial set of particles we are given as fixed. 
     Then we can ask for conservation of angular momentum, in expectation, over the collision step.
 </p>
 <p>
-    Now energy conservation requires $\lvert \mathbf{g}\rvert = \lvert \mathbf{g}'\rvert$.
+    Energy conservation requires $\lvert \mathbf{g}\rvert = \lvert \mathbf{g}'\rvert$.
     We seem free to choose $\mathbf{g}'$ on this sphere, but by symmetry in fact we can only choose the collision angle $\chi$ through which the relative velocity is rotated.
     The second angle $\phi$ must be chosen uniformly at random. 
     </p>
@@ -164,10 +162,13 @@
     <p>
         Since the collision pairs are selected within cells, we also get the bound,
         \begin{align}
-        \lvert \Delta\mathbf{L}\rvert \leq C\Delta x \lvert \sum_{pairs}\mathbf{v}_i-\mathbf{v}_{i^*} - \mathbf{g}_i'\rvert
+        \lvert \Delta\mathbf{L}\rvert \leq C\Delta x \lvert \sum_{pairs}\mathbf{g}_i - \mathbf{g}_i'\rvert
         \end{align}
     </p>
-    <h3>Post under construction</h3>
+    So we can conclude that the deviation gets better linearly with the cell size. 
+    It would be nice to conclude something about the convergence with the number of particles $N$. 
+    
+    <h3>Post under construction - numerical experiments incoming!</h3>
     <h3>References</h3>
         <ul class="references">
             <li>Kenichi Nanbu, Yasuo Watanabe, Saburo Igarashi; "Conservation of Angular Momentum in the Direct Simulation Monte Carlo Method",
