@@ -102,6 +102,18 @@ body {
     flex: 0 1 300px;
 }
 
+/* Reference list at the end of a post: no bullets, hanging indent */
+.post .references {
+    list-style: none;
+    padding-left: 1.5em;
+    font-size: 90%;
+}
+
+.post .references li {
+    text-indent: -1.5em;
+    margin-bottom: 0.4rem;
+}
+
 /* Without JavaScript all posts show, so space them out */
 .post:not([hidden]) ~ .post:not([hidden]) {
     margin-top: 3rem;

@@ -86,7 +86,92 @@
     </p>
 
 
-    <h3>Stay tuned for all this and more.</h3>
+    <h3>Shut up and calculate</h3>
 
 
+    <p>
+        Of course there is likely a reason that the original post-keynote question and answer did not mention this aspect of the conservation properties.
+        To an experienced practitioner I'm sure the above discussion is completely obvious.
+    </p>
+
+    <p>
+        Similarly this question did not escape the notice of the early DSMC pioneers, although I cannot find a reference to angular momentum in Bird's book.
+        There are some papers from the 80's discussing it - of course Nanbu had to step in to settle the matter <a href="https://doi.org/10.1143/JPSJ.57.2877">[Nanbu et al. (1988)]</a>.
+        I hope nobody ever starts their abstract citing a paper of mine, before proceeding to "clarify my view". This paper shows that angular momentum is conserved in expectation,
+        with the variance scaling with the cell size $\Delta x$.
+    </p>
+
+    <p>
+        This result is correct, but I'm actually not completely convinced by the argument. 
+        Luckily for me, I don't have to worry too much about whether I am right to see some holes in the logic or just not smart enough to keep up,
+        because it uses the assumption that particles are distributed uniformly in space within a cell. 
+        This is not completely satisfactory so I have an excuse to try to make a different argument and remove it.
+    </p>
+    <p>
+        Consider DSMC particles with positions $\{\mathbf{r}_i\}$ and velocities $\{\mathbf{v}_i\}$, each of mass $m$. Then the change in angular momentum after a collision step is,
+        \begin{equation}
+        \Delta \mathbf{L}=\mathbf{L}'-\mathbf{L}=m\sum_i\mathbf{r}_i\times(\mathbf{v}'_i-\mathbf{v}_i).
+        \end{equation}
+    </p>
+    <p> 
+        Particles which do not collide contribute nothing to this sum so we can consider only particles which undergo collisions. 
+        Writing $i^*$ for the index of the particle which collides with $i$, and $\mathbf{g}'$ for the new relative velocity of the particles after collision.
+        \begin{align}
+        \Delta \mathbf{L}&=\sum_i\mathbf{r}_i\times\left(\frac{\mathbf{v}_{i^*} - \mathbf{v}_{i}}{2} + \frac{\mathbf{g}_i'}{2}\right), \\
+        &=\frac{1}{2}\sum_i\mathbf{r}_i\times\mathbf{v}_{i^*} - \mathbf{r}_i\times\mathbf{v}_{i} + \mathbf{r}_i\times\mathbf{g}_i'.
+        \end{align}
+    </p>
+    <p>
+        For each colliding pair this sum will have two similar terms for $i$ and $i^*$, so let's combine them,
+        \begin{align}
+            \Delta \mathbf{L}&=\frac{1}{2}\sum_{pairs} \mathbf{r}_i\times\mathbf{v}_{i^*} - \mathbf{r}_i\times\mathbf{v}_{i} + \mathbf{r}_i\times\mathbf{g}_i' 
+            + \mathbf{r}_{i^*}\times\mathbf{v}_{i^*} - \mathbf{r}_{i^*}\times\mathbf{v}_{i} + \mathbf{r}_{i^*}\times\mathbf{g}_{i^*}'.
+        \end{align}
+    </p>
+    <p>
+        Now let $\Delta \mathbf{r}_i = (\mathbf{r_i}-\mathbf{r_{i^*}})$ and collect some terms,
+        \begin{align}
+            \Delta \mathbf{L}&=\frac{1}{2}\sum_{pairs}\Delta \mathbf{r}_i \times\left(\mathbf{v}_i-\mathbf{v}_{i^*} - \mathbf{g}_i'\right),
+        \end{align}
+    where we have used $\mathbf{g}'_i=-\mathbf{g}'_{i^*}$. Therefore, taking the particle positions as fixed, and taking expectation over the random collision procedure,
+    \begin{align}
+        \mathbf{E}\left[\Delta \mathbf{L}\right]&=\frac{1}{2}\sum_{pairs}\Delta \mathbf{r}_i \times \mathbf{E}\left[\mathbf{g} - \mathbf{g}_i'\right].
+    \end{align}
+    </p>
+    <p>
+    We could alternatively treat the particle positions as random variables, and try to argue about the expectation of their positions. 
+    I think this is effectively what Nanbu does.
+    To set up properly though, this would require carefully defining the process that these variables follow and then taking an expectation of the relative positions, conditional on what? 
+    The whole history of the DSMC procedure up to this point in time?
+    Instead let's treat the initial set of particles we are given as fixed. 
+    Then we can ask for conservation of angular momentum, in expectation, over the collision step.
+</p>
+<p>
+    Now energy conservation requires $\lvert \mathbf{g}\rvert = \lvert \mathbf{g}'\rvert$.
+    We seem free to choose $\mathbf{g}'$ on this sphere, but by symmetry in fact we can only choose the collision angle $\chi$ through which the relative velocity is rotated.
+    The second angle $\phi$ must be chosen uniformly at random. 
+    </p>
+    <figure>
+    <a class="zoom" href="figs/DSMC/collision_angles.svg"><img src="figs/DSMC/collision_angles.svg" alt="A translucent sphere centred on the origin, with the relative velocity g along the z axis. The new relative velocity g' lies on the sphere at polar angle chi from g and azimuthal angle phi from the x axis. A circle marks every direction at the same chi." width="420" height="420"></a>
+        <figcaption>The collision angle $\chi$ is chosen; $\phi$ is uniform on $[0, 2\pi)$.</figcaption>
+    </figure>
+    <p>
+    If we want conservation of angular momentum in expectation this restricts our choice of $\chi$ - for example picking $\chi=\frac{\pi}{4}$ for every collision clearly always gives a component of $\mathbf{g}'$ along $\mathbf{g}$.
+    It is sufficient to choose $\chi$ and $\pi-\chi$ with equal probability. In particular this is true for isotropic scattering such as the Variable Hard Sphere model, but not for the Variable Soft Sphere model.
+    It's interesting that it is actually the rotational symmetry "in expectation" which gives the conservation of angular momentum in expectation.
+    </p>
+    
+    <p>
+        Since the collision pairs are selected within cells, we also get the bound,
+        \begin{align}
+        \lvert \Delta\mathbf{L}\rvert \leq C\Delta x \lvert \sum_{pairs}\mathbf{v}_i-\mathbf{v}_{i^*} - \mathbf{g}_i'\rvert
+        \end{align}
+    </p>
+    <h3>Post under construction</h3>
+    <h3>References</h3>
+        <ul class="references">
+            <li>Kenichi Nanbu, Yasuo Watanabe, Saburo Igarashi; "Conservation of Angular Momentum in the Direct Simulation Monte Carlo Method",
+                <em>Journal of the Physical Society of Japan</em> Vol. 57, No. 9 : pp. 2877-2880 (1988).
+                <a href="https://doi.org/10.1143/JPSJ.57.2877">doi:10.1143/JPSJ.57.2877</a></li>
+    </ul>
 </article>

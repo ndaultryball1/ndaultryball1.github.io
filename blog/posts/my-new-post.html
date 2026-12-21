@@ -19,6 +19,11 @@
        For maths, write LaTeX: $E = mc^2$ inline, and $$ ... $$ or
        \begin{equation} ... \end{equation} for displayed equations
        (\label and \eqref work). Write \$ for a literal dollar sign.
+       To cite something, write the author and year as a link to the
+       paper, e.g. <a href="https://doi.org/...">Bird (1994)</a>, and list
+       it in the References section at the end (see the example below).
+       Don't link to #something inside the post: the blog uses the part
+       after # to choose which post to show.
     4. Delete this comment from the copy if you like.
 
     How to put it on the blog
@@ -45,7 +50,8 @@
     <h3>An optional subheading</h3>
 
     <p>
-        Another paragraph.
+        Another paragraph, citing a source: the method was introduced by
+        <a href="https://doi.org/10.1063/1.1710955">Bird (1963)</a>.
     </p>
 
     <!-- A figure. Delete this block if the post has none. Keep the
@@ -56,4 +62,13 @@
             A caption for the figure. Click to enlarge, and click again to close.
         </figcaption>
     </figure>
+
+    <!-- References. Delete this block if the post cites nothing. List them
+         alphabetically by first author; link each one to its DOI or arXiv page. -->
+    <h3>References</h3>
+    <ul class="references">
+        <li>G. A. Bird, "Approach to translational equilibrium in a rigid sphere gas",
+            <em>Physics of Fluids</em> <b>6</b>, 1518 (1963).
+            <a href="https://doi.org/10.1063/1.1710955">doi:10.1063/1.1710955</a></li>
+    </ul>
 </article>
