@@ -18,6 +18,7 @@ class Footer extends HTMLElement {
         <footer>
             <hr>    
             <p>Email: nicholas [dot] daultryball [at] maths [dot] ox [dot] ac [dot] uk</p>
+            <p><a href = "https://scholar.google.com/citations?user=lmvFUCsAAAAJ&hl=en">Google Scholar</a></p> 
             <p><a href = "https://www.linkedin.com/in/nicholas-daultry-ball-85a53011a/">Linkedin</a></p> 
             <p><a href="docs/Resume_CV.pdf" download="CV Nicholas Daultry Ball">CV</a></p>
             <div>
